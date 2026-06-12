@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Una pregunta importante 💌</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(160deg, #ffe6ef 0%, #fff0f5 40%, #ffe9f2 70%, #fdeff9 100%);
+      color: #5a3d4a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      min-height: 100dvh;
+      text-align: center;
+      padding: 24px 18px;
+      position: relative;
+    }
+
+    /* ===== Corazones flotantes de fondo ===== */
+    .hearts-bg {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -10vh;
+      font-size: 18px;
+      opacity: 0;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0%   { transform: translateY(0) rotate(0deg) scale(1); opacity: 0; }
+      10%  { opacity: 0.35; }
+      50%  { transform: translateY(-55vh) rotate(15deg) scale(1.1); opacity: 0.25; }
+      100% { transform: translateY(-115vh) rotate(-10deg) scale(0.9); opacity: 0; }
+    }
+
+    /* ===== Contenido ===== */
+    .pantalla {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 520px;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .pantalla.oculta {
+      opacity: 0;
+      transform: scale(0.95);
+      pointer-events: none;
+      position: absolute;
+    }
+
+    .nota-arriba {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #b06b85;
+      background: rgba(255, 255, 255, 0.6);
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 999px;
+      margin-bottom: 26px;
+      box-shadow: 0 4px 14px rgba(214, 120, 154, 0.15);
+    }
+
+    h1.pregunta {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(1.9rem, 7vw, 3rem);
+      color: #d6336c;
+      line-height: 1.35;
+      margin-bottom: 38px;
+      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    .botones {
+      display: flex;
+      justify-content: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      padding: 14px 46px;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, top 0.25s ease, left 0.25s ease;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    #btn-si {
+      background: linear-gradient(135deg, #ff8fb1, #d6336c);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(214, 51, 108, 0.35);
+      animation: latido 1.6s ease-in-out infinite;
+    }
+
+    #btn-si:active {
+      transform: scale(0.94);
+    }
+
+    @keyframes latido {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+
+    #btn-no {
+      background: #ffffff;
+      color: #b06b85;
+      box-shadow: 0 6px 16px rgba(176, 107, 133, 0.2);
+      /* Cuando escapa, pasa a position:fixed por JS */
+      z-index: 50;
+      touch-action: none;
+    }
+
+    /* ===== Pantalla revelada ===== */
+    #revelado {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease 0.2s, transform 0.8s ease 0.2s;
+      display: none;
+    }
+
+    #revelado.visible {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .mensaje-clave {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(1.4rem, 5.5vw, 2.1rem);
+      color: #d6336c;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .chiste {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #a06478;
+      font-style: italic;
+      margin-bottom: 36px;
+    }
+
+    .titulo-comidas {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #b06b85;
+      margin-bottom: 20px;
+    }
+
+    .comidas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 14px;
+      margin-bottom: 42px;
+    }
+
+    .comida {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(6px);
+      border-radius: 22px;
+      padding: 22px 12px;
+      box-shadow: 0 6px 18px rgba(214, 120, 154, 0.18);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+
+    .comida:hover, .comida:active {
+      transform: translateY(-6px) scale(1.04);
+      box-shadow: 0 12px 26px rgba(214, 51, 108, 0.28);
+      background: #fff;
+      border-color: #ffb3cb;
+    }
+
+    .comida .icono {
+      font-size: 2.2rem;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .comida .nombre {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #8c4a61;
+    }
+
+    footer {
+      position: relative;
+      z-index: 2;
+      max-width: 520px;
+      padding-top: 10px;
+    }
+
+    .te-amo {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #d6336c;
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    .pd {
+      font-size: 0.85rem;
+      color: #a06478;
+      font-style: italic;
+      line-height: 1.6;
+      background: rgba(255, 255, 255, 0.5);
+      border-radius: 16px;
+      padding: 14px 18px;
+    }
+
+    /* Confeti de corazones al decir que sí */
+    .confeti {
+      position: fixed;
+      z-index: 100;
+      pointer-events: none;
+      font-size: 22px;
+      animation: caer 2.6s ease-in forwards;
+    }
+
+    @keyframes caer {
+      0%   { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hearts-bg" id="hearts-bg"></div>
+
+  <!-- ===== PANTALLA 1: La propuesta ===== -->
+  <div class="pantalla" id="propuesta">
+    <p class="nota-arriba">Estaba aburrido y te hice esto. 🙂</p>
+    <h1 class="pregunta">¿Quieres salir conmigo a comer algo?</h1>
+    <div class="botones">
+      <button class="btn" id="btn-si">Sí 💖</button>
+      <button class="btn" id="btn-no">No</button>
+    </div>
+  </div>
+
+  <!-- ===== PANTALLA 2: Contenido revelado ===== -->
+  <div class="pantalla" id="revelado">
+    <p class="mensaje-clave">Me alegra que no hayas dicho que no. Estáte listo para verte 😏</p>
+    <p class="chiste">(Es broma porque nunca te dejan salir, pero sí. Te amo).</p>
+
+    <p class="titulo-comidas">✨ El menú de la cita ✨</p>
+    <div class="comidas">
+      <div class="comida"><span class="icono">🐹</span><span class="nombre">Cui</span></div>
+      <div class="comida"><span class="icono">🍍</span><span class="nombre">Piña colada</span></div>
+      <div class="comida"><span class="icono">🍣</span><span class="nombre">Sushi</span></div>
+      <div class="comida"><span class="icono">🍗</span><span class="nombre">Pollo Feliz</span></div>
+      <div class="comida"><span class="icono">🍔</span><span class="nombre">Lulu Burgers</span></div>
+    </div>
+
+    <footer>
+      <p class="te-amo">TE AMOOOOOOOOO MUCHOOOO pero no te dejan salir jajaja así que mejor cuando puedas ❤️</p>
+      <p class="pd">P.D. La gente normal manda un mensaje de texto. Yo te hice una página web en Replit durante la noche. "No es para tanto." Franchesquisquis es inferior.</p>
+    </footer>
+  </div>
+
+  <script>
+    // ===== Corazones flotantes de fondo =====
+    const heartsBg = document.getElementById('hearts-bg');
+    const emojis = ['💗', '💕', '🩷', '💖', '❤️'];
+    for (let i = 0; i < 14; i++) {
+      const h = document.createElement('span');
+      h.className = 'heart';
+      h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      h.style.left = Math.random() * 100 + 'vw';
+      h.style.fontSize = (14 + Math.random() * 18) + 'px';
+      h.style.animationDuration = (7 + Math.random() * 8) + 's';
+      h.style.animationDelay = (Math.random() * 10) + 's';
+      heartsBg.appendChild(h);
+    }
+
+    // ===== Botón NO que escapa (prioridad móvil) =====
+    const btnNo = document.getElementById('btn-no');
+    let escapando = false;
+
+    function moverBotonNo() {
+      if (!escapando) {
+        // La primera vez lo sacamos del flujo para que pueda volar libre
+        const rect = btnNo.getBoundingClientRect();
+        btnNo.style.position = 'fixed';
+        btnNo.style.top = rect.top + 'px';
+        btnNo.style.left = rect.left + 'px';
+        escapando = true;
+      }
+      const margen = 20;
+      const bw = btnNo.offsetWidth;
+      const bh = btnNo.offsetHeight;
+      const maxX = window.innerWidth - bw - margen;
+      const maxY = window.innerHeight - bh - margen;
+      const nuevoX = margen + Math.random() * (maxX - margen);
+      const nuevoY = margen + Math.random() * (maxY - margen);
+      btnNo.style.left = nuevoX + 'px';
+      btnNo.style.top = nuevoY + 'px';
+    }
+
+    // MÓVIL (prioridad): escapa ANTES de que el dedo lo alcance.
+    // touchstart con preventDefault evita por completo el click fantasma.
+    btnNo.addEventListener('touchstart', function (e) {
+      e.preventDefault();
+      moverBotonNo();
+    }, { passive: false });
+
+    // Refuerzo extra en móvil: si el dedo se acerca arrastrando por la pantalla
+    document.addEventListener('touchmove', function (e) {
+      const t = e.touches[0];
+      const r = btnNo.getBoundingClientRect();
+      const zona = 50; // radio de seguridad alrededor del botón
+      if (
+        t.clientX > r.left - zona && t.clientX < r.right + zona &&
+        t.clientY > r.top - zona && t.clientY < r.bottom + zona
+      ) {
+        moverBotonNo();
+      }
+    }, { passive: true });
+
+    // COMPUTADORA: escapa al acercar el cursor
+    btnNo.addEventListener('mouseenter', moverBotonNo);
+    btnNo.addEventListener('mouseover', moverBotonNo);
+
+    // Por si acaso lograra hacer click por algún milagro
+    btnNo.addEventListener('click', function (e) {
+      e.preventDefault();
+      moverBotonNo();
+    });
+
+    // ===== Botón SÍ =====
+    const btnSi = document.getElementById('btn-si');
+    const propuesta = document.getElementById('propuesta');
+    const revelado = document.getElementById('revelado');
+
+    btnSi.addEventListener('click', function () {
+      // Lluvia de corazones de celebración
+      for (let i = 0; i < 25; i++) {
+        const c = document.createElement('span');
+        c.className = 'confeti';
+        c.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        c.style.left = Math.random() * 100 + 'vw';
+        c.style.animationDelay = (Math.random() * 0.8) + 's';
+        c.style.fontSize = (16 + Math.random() * 20) + 'px';
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 3500);
+      }
+
+      // Fade out de la propuesta (y adiós botón "No")
+      propuesta.classList.add('oculta');
+      btnNo.style.display = 'none';
+
+      // Fade in del contenido revelado
+      setTimeout(() => {
+        revelado.classList.add('visible');
+      }, 450);
+    });
+  </script>
+</body>
+</html>
