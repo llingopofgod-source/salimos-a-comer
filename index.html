@@ -254,6 +254,39 @@
       opacity: 1;
     }
 
+    /* ===== Fotos estilo polaroid ===== */
+    .polaroid {
+      display: inline-block;
+      background: #fff;
+      padding: 10px 10px 14px;
+      border-radius: 6px;
+      box-shadow: 0 10px 28px rgba(150, 80, 110, 0.3);
+      margin: 6px 0 34px;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      max-width: 78%;
+    }
+
+    .polaroid img {
+      display: block;
+      width: 100%;
+      border-radius: 3px;
+    }
+
+    .polaroid .pie-foto {
+      font-family: 'Pacifico', cursive;
+      font-size: 0.95rem;
+      color: #b06b85;
+      margin-top: 10px;
+    }
+
+    .polaroid.izq { transform: rotate(-3.5deg); }
+    .polaroid.der { transform: rotate(3deg); }
+
+    .polaroid:hover, .polaroid:active {
+      transform: rotate(0deg) scale(1.04);
+      box-shadow: 0 16px 36px rgba(214, 51, 108, 0.35);
+    }
+
     footer {
       position: relative;
       z-index: 2;
@@ -313,6 +346,11 @@
     <p class="mensaje-clave">Me alegra que no hayas dicho que no. Estáte listo para verte 😏</p>
     <p class="chiste">(Es broma porque nunca te dejan salir, pero sí. Te amo).</p>
 
+    <div class="polaroid izq">
+      <img src="fotos/foto1.jpg" alt="Nosotros 💗" />
+      <p class="pie-foto">Nosotros 💗</p>
+    </div>
+
     <p class="titulo-comidas">✨ El menú de la cita ✨</p>
     <div class="comidas">
       <div class="comida"><span class="icono">🐹</span><span class="nombre">Cui</span></div>
@@ -322,6 +360,11 @@
       <div class="comida"><span class="icono">🍔</span><span class="nombre">Lulu Burgers</span></div>
     </div>
     <p id="mensaje-eleccion"></p>
+
+    <div class="polaroid der">
+      <img src="fotos/foto2.jpg" alt="Tú y yo 🌷" />
+      <p class="pie-foto">Tú y yo 🌷</p>
+    </div>
 
     <footer>
       <p class="te-amo">TE AMOOOOOOOOO MUCHOOOO pero no te dejan salir jajaja así que mejor cuando puedas ❤️</p>
