@@ -218,6 +218,42 @@
       color: #8c4a61;
     }
 
+    .comida.elegida {
+      background: linear-gradient(135deg, #ffd3e0, #ffc1d6);
+      border-color: #d6336c;
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 12px 26px rgba(214, 51, 108, 0.35);
+    }
+
+    .comida.elegida .nombre {
+      color: #d6336c;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.15) rotate(-3deg); }
+      100% { transform: scale(1.05); }
+    }
+
+    .comida.elegida .icono {
+      animation: pop 0.4s ease;
+      display: block;
+    }
+
+    #mensaje-eleccion {
+      min-height: 1.6em;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #d6336c;
+      margin: -24px 0 36px;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    #mensaje-eleccion.visible {
+      opacity: 1;
+    }
+
     footer {
       position: relative;
       z-index: 2;
@@ -285,6 +321,7 @@
       <div class="comida"><span class="icono">🍗</span><span class="nombre">Pollo Feliz</span></div>
       <div class="comida"><span class="icono">🍔</span><span class="nombre">Lulu Burgers</span></div>
     </div>
+    <p id="mensaje-eleccion"></p>
 
     <footer>
       <p class="te-amo">TE AMOOOOOOOOO MUCHOOOO pero no te dejan salir jajaja así que mejor cuando puedas ❤️</p>
@@ -359,6 +396,42 @@
     btnNo.addEventListener('click', function (e) {
       e.preventDefault();
       moverBotonNo();
+    });
+
+    // ===== Tarjetas de comida (clic / toque) =====
+    const comidas = document.querySelectorAll('.comida');
+    const mensajeEleccion = document.getElementById('mensaje-eleccion');
+    const frases = [
+      '¡Excelente elección! 😋',
+      'Mmm, qué rico... apuntado. 📝',
+      '¡Hecho! Tú invitas, ¿no? 😏',
+      'Buenísima elección, te amo más. 💘',
+      'Perfecto, ya tengo hambre. 🤤'
+    ];
+
+    comidas.forEach(function (card) {
+      card.addEventListener('click', function () {
+        comidas.forEach(c => c.classList.remove('elegida'));
+        card.classList.add('elegida');
+
+        const nombre = card.querySelector('.nombre').textContent;
+        const frase = frases[Math.floor(Math.random() * frases.length)];
+        mensajeEleccion.textContent = nombre + ' → ' + frase;
+        mensajeEleccion.classList.add('visible');
+
+        // Mini lluvia de corazones desde la tarjeta
+        const r = card.getBoundingClientRect();
+        for (let i = 0; i < 6; i++) {
+          const c = document.createElement('span');
+          c.className = 'confeti';
+          c.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+          c.style.left = (r.left + Math.random() * r.width) + 'px';
+          c.style.top = r.top + 'px';
+          c.style.fontSize = (14 + Math.random() * 14) + 'px';
+          document.body.appendChild(c);
+          setTimeout(() => c.remove(), 3000);
+        }
+      });
     });
 
     // ===== Botón SÍ =====
